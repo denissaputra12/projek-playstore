@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#003399"/>
+      <stop offset="100%" style="stop-color:#0055cc"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffe066"/>
+      <stop offset="100%" style="stop-color:#cc8800"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="200" height="200" rx="30" fill="url(#bg)"/>
+  <!-- Menara kastil tengah -->
+  <rect x="75" y="55" width="50" height="80" fill="url(#gold)"/>
+  <!-- Atap menara -->
+  <polygon points="75,55 100,25 125,55" fill="#cc0000"/>
+  <!-- Jendela menara -->
+  <rect x="88" y="70" width="24" height="20" rx="5" fill="#003399"/>
+  <!-- Menara kiri -->
+  <rect x="40" y="80" width="35" height="55" fill="url(#gold)"/>
+  <polygon points="40,80 57,55 75,80" fill="#cc0000"/>
+  <!-- Menara kanan -->
+  <rect x="125" y="80" width="35" height="55" fill="url(#gold)"/>
+  <polygon points="125,80 143,55 160,80" fill="#cc0000"/>
+  <!-- Pintu gerbang -->
+  <path d="M88,135 L88,155 L112,155 L112,135 Q100,120 88,135Z" fill="#4a3300"/>
+  <!-- Tembok -->
+  <rect x="30" y="135" width="140" height="25" rx="3" fill="#8B6914"/>
+  <!-- Merlon tembok -->
+  <rect x="30" y="128" width="15" height="10" rx="2" fill="url(#gold)"/>
+  <rect x="53" y="128" width="15" height="10" rx="2" fill="url(#gold)"/>
+  <rect x="76" y="128" width="15" height="10" rx="2" fill="url(#gold)"/>
+  <rect x="110" y="128" width="15" height="10" rx="2" fill="url(#gold)"/>
+  <rect x="133" y="128" width="15" height="10" rx="2" fill="url(#gold)"/>
+  <rect x="156" y="128" width="14" height="10" rx="2" fill="url(#gold)"/>
+  <!-- Teks -->
+  <text x="100" y="180" text-anchor="middle" font-family="Arial Black" font-size="9" fill="#ffe066" filter="url(#glow)">CLASH OF CLANS</text>
+</svg>

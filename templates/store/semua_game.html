@@ -1,0 +1,65 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Semua Game — GameStore{% endblock %}
+
+{% block content %}
+
+<div style="background: linear-gradient(135deg, var(--bg-dark), var(--bg-card)); border-bottom: 1px solid var(--border); padding: 40px 0;">
+  <div class="container">
+    <h1 style="font-size: 2rem; font-weight: 900; margin-bottom: 8px;">
+      🎮 Semua Game
+      {% if kategori_aktif %}
+      <span style="color: {{ kategori_aktif.warna }};">— {{ kategori_aktif.ikon }} {{ kategori_aktif.nama }}</span>
+      {% endif %}
+    </h1>
+    <p style="color: var(--text-muted);">{{ games|length }} game ditemukan</p>
+  </div>
+</div>
+
+<!-- CATEGORY BAR -->
+<div class="category-bar">
+  <div class="category-list">
+    <a href="{% url 'store:semua_game' %}" class="category-chip {% if not kategori_aktif %}active{% endif %}">
+      🎮 Semua
+    </a>
+    {% for kat in kategori_list %}
+    <a href="{% url 'store:semua_game' %}?kategori={{ kat.slug }}" class="category-chip {% if kategori_aktif.slug == kat.slug %}active{% endif %}">
+      {{ kat.ikon }} {{ kat.nama }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="container">
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <span class="filter-label">Urutkan:</span>
+    <form method="GET" style="display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      {% if kategori_aktif %}<input type="hidden" name="kategori" value="{{ kategori_aktif.slug }}">{% endif %}
+      <select name="urut" class="filter-select" onchange="this.form.submit()">
+        <option value="rating" {% if urut == 'rating' %}selected{% endif %}>⭐ Rating Tertinggi</option>
+        <option value="baru"   {% if urut == 'baru'   %}selected{% endif %}>✨ Terbaru</option>
+        <option value="nama"   {% if urut == 'nama'   %}selected{% endif %}>🔤 Nama A-Z</option>
+      </select>
+    </form>
+    <span class="results-count">{{ games|length }} game</span>
+  </div>
+
+  <!-- GRID GAMES -->
+  {% if games %}
+  <div class="games-grid-lg" style="padding-bottom: 60px;">
+    {% for game in games %}
+    {% include 'store/_game_card.html' %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">🎮</div>
+    <div class="empty-title">Belum Ada Game</div>
+    <p class="empty-sub">Tidak ada game dalam kategori ini saat ini.</p>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

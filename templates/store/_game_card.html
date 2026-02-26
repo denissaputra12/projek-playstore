@@ -1,0 +1,32 @@
+{% load static %}
+{% comment %}Partial: kartu game tunggal{% endcomment %}
+<a href="{% url 'store:detail' game.slug %}" class="game-card animate-fade-up">
+  <div class="game-card-image" style="background: linear-gradient(135deg, {{ game.warna_tema }}22, {{ game.warna_sekunder }}22);">
+    {% if game.gambar %}
+      <img src="{{ game.gambar.url }}" alt="{{ game.nama }}" loading="lazy">
+    {% else %}
+      <img src="{% static 'img/games/'|add:game.slug|add:'.svg' %}"
+           alt="{{ game.nama }}"
+           loading="lazy"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="game-icon-fallback" style="display:none; background: linear-gradient(135deg, {{ game.warna_tema }}, {{ game.warna_sekunder }});">
+        <span style="font-size:3.5rem;">{{ game.kategori.ikon }}</span>
+      </div>
+    {% endif %}
+
+    {% if game.baru %}<span class="badge-new">BARU</span>
+    {% elif game.harga == 0 %}<span class="badge-free">GRATIS</span>
+    {% else %}<span class="badge-paid">BERBAYAR</span>{% endif %}
+  </div>
+
+  <div class="game-card-body">
+    <div class="game-card-title">{{ game.nama }}</div>
+    <div class="game-card-developer">{{ game.developer }}</div>
+    <div class="game-card-meta">
+      <div class="rating-badge">⭐ {{ game.rating }}</div>
+      <div class="game-price {% if game.harga == 0 %}free{% else %}paid{% endif %}">
+        {{ game.harga_display }}
+      </div>
+    </div>
+  </div>
+</a>

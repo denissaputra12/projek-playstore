@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff6600"/>
+      <stop offset="50%" style="stop-color:#ff3399"/>
+      <stop offset="100%" style="stop-color:#9900ff"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#00ccff"/>
+      <stop offset="100%" style="stop-color:#0066ff"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="200" height="200" rx="30" fill="url(#bg)"/>
+  <!-- Rel kereta -->
+  <rect x="20" y="150" width="160" height="5" fill="#555"/>
+  <rect x="20" y="160" width="160" height="5" fill="#555"/>
+  <!-- Balok rel -->
+  <rect x="30" y="148" width="8" height="20" fill="#8B6914" rx="1"/>
+  <rect x="55" y="148" width="8" height="20" fill="#8B6914" rx="1"/>
+  <rect x="80" y="148" width="8" height="20" fill="#8B6914" rx="1"/>
+  <rect x="105" y="148" width="8" height="20" fill="#8B6914" rx="1"/>
+  <rect x="130" y="148" width="8" height="20" fill="#8B6914" rx="1"/>
+  <rect x="155" y="148" width="8" height="20" fill="#8B6914" rx="1"/>
+  <!-- Karakter lari (Jake) -->
+  <!-- Tubuh -->
+  <rect x="85" y="90" width="30" height="35" rx="8" fill="#ffcc00"/>
+  <!-- Kepala -->
+  <circle cx="100" cy="78" r="18" fill="#ffcc00"/>
+  <!-- Helm/topi -->
+  <rect x="82" y="65" width="36" height="18" rx="5" fill="#cc0000"/>
+  <rect x="86" y="62" width="8" height="6" rx="2" fill="#cc0000"/>
+  <!-- Mata -->
+  <circle cx="93" cy="76" r="4" fill="#fff"/>
+  <circle cx="107" cy="76" r="4" fill="#fff"/>
+  <circle cx="94" cy="77" r="2" fill="#333"/>
+  <circle cx="108" cy="77" r="2" fill="#333"/>
+  <!-- Kaki berlari -->
+  <path d="M88 125 L82 148" stroke="#ffcc00" stroke-width="8" stroke-linecap="round"/>
+  <path d="M112 125 L120 140 L115 148" stroke="#ffcc00" stroke-width="8" stroke-linecap="round"/>
+  <!-- Sepatu -->
+  <ellipse cx="80" cy="149" rx="9" ry="5" fill="#cc0000"/>
+  <ellipse cx="116" cy="149" rx="9" ry="5" fill="#cc0000"/>
+  <!-- Koin bererbang -->
+  <circle cx="140" cy="70" r="8" fill="#ffdd00" filter="url(#glow)"/>
+  <circle cx="160" cy="55" r="6" fill="#ffdd00" filter="url(#glow)" opacity="0.8"/>
+  <circle cx="50" cy="80" r="7" fill="#ffdd00" filter="url(#glow)" opacity="0.9"/>
+  <!-- Kilat/speed lines -->
+  <line x1="20" y1="100" x2="50" y2="100" stroke="#fff" stroke-width="2" opacity="0.5"/>
+  <line x1="15" y1="110" x2="48" y2="110" stroke="#fff" stroke-width="1.5" opacity="0.4"/>
+  <!-- Teks -->
+  <text x="100" y="190" text-anchor="middle" font-family="Arial Black" font-size="9" fill="#ffffff" filter="url(#glow)">SUBWAY SURFERS</text>
+</svg>

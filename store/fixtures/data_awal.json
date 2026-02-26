@@ -1,0 +1,480 @@
+[
+  {
+    "model": "store.kategori",
+    "pk": 1,
+    "fields": {
+      "nama": "Action",
+      "slug": "action",
+      "ikon": "⚔️",
+      "warna": "#ff3333"
+    }
+  },
+  {
+    "model": "store.kategori",
+    "pk": 2,
+    "fields": {
+      "nama": "Battle Royale",
+      "slug": "battle-royale",
+      "ikon": "🎯",
+      "warna": "#ff6600"
+    }
+  },
+  {
+    "model": "store.kategori",
+    "pk": 3,
+    "fields": {
+      "nama": "RPG",
+      "slug": "rpg",
+      "ikon": "🧙",
+      "warna": "#9933ff"
+    }
+  },
+  {
+    "model": "store.kategori",
+    "pk": 4,
+    "fields": {
+      "nama": "Strategy",
+      "slug": "strategy",
+      "ikon": "🏰",
+      "warna": "#3399ff"
+    }
+  },
+  {
+    "model": "store.kategori",
+    "pk": 5,
+    "fields": {
+      "nama": "Puzzle",
+      "slug": "puzzle",
+      "ikon": "🧩",
+      "warna": "#ff3399"
+    }
+  },
+  {
+    "model": "store.kategori",
+    "pk": 6,
+    "fields": {
+      "nama": "Casual",
+      "slug": "casual",
+      "ikon": "🎈",
+      "warna": "#00cc88"
+    }
+  },
+  {
+    "model": "store.kategori",
+    "pk": 7,
+    "fields": {
+      "nama": "Sandbox",
+      "slug": "sandbox",
+      "ikon": "🏗️",
+      "warna": "#cc8800"
+    }
+  },
+  {
+    "model": "store.kategori",
+    "pk": 8,
+    "fields": {
+      "nama": "Adventure",
+      "slug": "adventure",
+      "ikon": "🗺️",
+      "warna": "#00aacc"
+    }
+  },
+  {
+    "model": "store.game",
+    "pk": 1,
+    "fields": {
+      "nama": "Mobile Legends: Bang Bang",
+      "slug": "mobile-legends",
+      "developer": "Moonton",
+      "kategori": 1,
+      "deskripsi": "Mobile Legends: Bang Bang adalah game MOBA (Multiplayer Online Battle Arena) yang paling populer di Asia Tenggara. Kumpulkan hero favoritmu, bentuk tim 5 vs 5, dan hancurkan base musuh! Dengan lebih dari 100 hero unik, setiap pertandingan selalu berbeda. Rasakan sensasi pertarungan real-time dengan grafis memukau dan gameplay yang adiktif. Bergabunglah dengan lebih dari 500 juta pemain di seluruh dunia!",
+      "versi": "1.8.56",
+      "ukuran": "270 MB",
+      "rating": "4.5",
+      "total_ulasan": 15234567,
+      "total_unduhan": "500Jt+",
+      "batas_usia": "12+",
+      "harga": 0,
+      "gambar": null,
+      "warna_tema": "#ffd700",
+      "warna_sekunder": "#3d0a6b",
+      "unggulan": true,
+      "baru": false,
+      "tanggal_rilis": "2024-01-15",
+      "diperbarui": "2026-02-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "store.game",
+    "pk": 2,
+    "fields": {
+      "nama": "Free Fire MAX",
+      "slug": "free-fire",
+      "developer": "Garena International",
+      "kategori": 2,
+      "deskripsi": "Free Fire MAX adalah battle royale yang menampilkan kualitas grafis premium dengan gameplay yang sama seperti Free Fire. Terjun dari pesawat bersama 49 pemain lain, cari senjata dan peralatan, dan jadilah yang terakhir bertahan! Fitur Craftland dan mode Clash Squad tersedia. Nikmati pengalaman bermain yang lebih imersif dengan detail visual yang ditingkatkan secara drastis.",
+      "versi": "2.104.1",
+      "ukuran": "1.2 GB",
+      "rating": "4.3",
+      "total_ulasan": 22567890,
+      "total_unduhan": "1M+",
+      "batas_usia": "16+",
+      "harga": 0,
+      "gambar": null,
+      "warna_tema": "#ff4400",
+      "warna_sekunder": "#ffcc00",
+      "unggulan": true,
+      "baru": false,
+      "tanggal_rilis": "2024-02-10",
+      "diperbarui": "2026-02-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "store.game",
+    "pk": 3,
+    "fields": {
+      "nama": "PUBG Mobile",
+      "slug": "pubg-mobile",
+      "developer": "Krafton Inc.",
+      "kategori": 2,
+      "deskripsi": "PUBG Mobile adalah adaptasi resmi game Battle Royale PC paling ikonik ke platform mobile. Terjun ke peta Erangel, Miramar, Sanhok, atau Livik. Kumpulkan senjata, kendaraan, dan perlengkapan bertahan. Bertarung melawan 99 pemain lain untuk menjadi yang terakhir berdiri. Dengan grafis Unreal Engine 4 dan kontrol yang dioptimalkan untuk mobile, PUBG Mobile menghadirkan pengalaman battle royale terbaik.",
+      "versi": "3.5.0",
+      "ukuran": "840 MB",
+      "rating": "4.2",
+      "total_ulasan": 18976543,
+      "total_unduhan": "500Jt+",
+      "batas_usia": "16+",
+      "harga": 0,
+      "gambar": null,
+      "warna_tema": "#c8a000",
+      "warna_sekunder": "#2a2a00",
+      "unggulan": true,
+      "baru": false,
+      "tanggal_rilis": "2024-01-20",
+      "diperbarui": "2026-02-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "store.game",
+    "pk": 4,
+    "fields": {
+      "nama": "Minecraft",
+      "slug": "minecraft",
+      "developer": "Mojang Studios",
+      "kategori": 7,
+      "deskripsi": "Minecraft adalah game sandbox terlaris sepanjang masa! Bangun apa saja yang bisa kamu bayangkan dengan blok-blok pixel yang ikonik. Jelajahi dunia yang tak terbatas, tambang sumber daya, crafting item, dan bertahan dari monster malam. Mode Survival menantangmu untuk tetap hidup, sementara mode Creative memberikan kebebasan tanpa batas untuk membangun. Tersedia crossplay dengan pemain di platform lain!",
+      "versi": "1.21.30",
+      "ukuran": "500 MB",
+      "rating": "4.6",
+      "total_ulasan": 9876543,
+      "total_unduhan": "500Jt+",
+      "batas_usia": "7+",
+      "harga": 139000,
+      "gambar": null,
+      "warna_tema": "#4a7c2f",
+      "warna_sekunder": "#8B6914",
+      "unggulan": true,
+      "baru": false,
+      "tanggal_rilis": "2024-03-01",
+      "diperbarui": "2026-02-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "store.game",
+    "pk": 5,
+    "fields": {
+      "nama": "Clash of Clans",
+      "slug": "clash-of-clans",
+      "developer": "Supercell",
+      "kategori": 4,
+      "deskripsi": "Clash of Clans adalah game strategi pembangunan desa yang adiktif dari Supercell. Bangun desa impianmu, latih pasukan perkasa, dan serang desa pemain lain untuk mendapatkan sumber daya! Bergabunglah dalam Clan Wars bersama jutaan pemain di seluruh dunia. Upgrade bangunan, buka pasukan baru, dan raih keagungan di League of Legends. Update rutin menghadirkan konten segar dan perang seru!",
+      "versi": "16.253.25",
+      "ukuran": "310 MB",
+      "rating": "4.7",
+      "total_ulasan": 25432109,
+      "total_unduhan": "500Jt+",
+      "batas_usia": "3+",
+      "harga": 0,
+      "gambar": null,
+      "warna_tema": "#0044cc",
+      "warna_sekunder": "#ffe066",
+      "unggulan": false,
+      "baru": false,
+      "tanggal_rilis": "2024-01-05",
+      "diperbarui": "2026-02-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "store.game",
+    "pk": 6,
+    "fields": {
+      "nama": "Genshin Impact",
+      "slug": "genshin-impact",
+      "developer": "HoYoverse",
+      "kategori": 3,
+      "deskripsi": "Genshin Impact adalah action RPG open-world dengan grafis anime yang memukau. Jelajahi dunia Teyvat yang luas dan penuh misteri bersama karakter-karakter unik dengan elemen berbeda. Sistem pertarungan berbasis elemen yang strategis membuatmu harus pintar mengkombinasikan serangan. Cerita yang epik, musik orkestra yang memukau, dan update konten besar setiap 6 minggu! Game gratis terbaik yang ada.",
+      "versi": "5.3.0",
+      "ukuran": "20 GB",
+      "rating": "4.4",
+      "total_ulasan": 8765432,
+      "total_unduhan": "100Jt+",
+      "batas_usia": "12+",
+      "harga": 0,
+      "gambar": null,
+      "warna_tema": "#4ab5e0",
+      "warna_sekunder": "#ffe066",
+      "unggulan": true,
+      "baru": false,
+      "tanggal_rilis": "2024-02-28",
+      "diperbarui": "2026-02-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "store.game",
+    "pk": 7,
+    "fields": {
+      "nama": "Among Us",
+      "slug": "among-us",
+      "developer": "InnerSloth",
+      "kategori": 6,
+      "deskripsi": "Among Us adalah game deduksi sosial yang mendunia! Bekerja sama dengan krewmu untuk menyelesaikan tugas di pesawat luar angkasa, kapal, atau laboratorium bawah laut. Tapi awas — ada impostor di antara kalian! Diskusikan, selidiki, dan vote untuk menemukan siapa impostornya sebelum semuanya terlambat. Tersedia mode online hingga 15 pemain dan mode lokal. Cocok dimainkan bersama teman dan keluarga!",
+      "versi": "2024.3.5",
+      "ukuran": "600 MB",
+      "rating": "4.1",
+      "total_ulasan": 4567890,
+      "total_unduhan": "100Jt+",
+      "batas_usia": "7+",
+      "harga": 0,
+      "gambar": null,
+      "warna_tema": "#cc0000",
+      "warna_sekunder": "#6ae1ff",
+      "unggulan": false,
+      "baru": false,
+      "tanggal_rilis": "2024-02-14",
+      "diperbarui": "2026-02-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "store.game",
+    "pk": 8,
+    "fields": {
+      "nama": "Subway Surfers",
+      "slug": "subway-surfers",
+      "developer": "Kiloo Games",
+      "kategori": 6,
+      "deskripsi": "Subway Surfers adalah endless runner yang tidak pernah membosankan! Bantu Jake, Tricky dan Friends kabur dari penjaga kereta dan anjingnya yang galak. Berlari, berselancar di atas kereta, dan hindari rintangan di berbagai kota ikonik di seluruh dunia. Kumpulkan koin, power-up, dan buka karakter baru. Setiap minggu ada event World Tour ke kota berbeda dengan konten eksklusif!",
+      "versi": "3.40.0",
+      "ukuran": "150 MB",
+      "rating": "4.5",
+      "total_ulasan": 31234567,
+      "total_unduhan": "1M+",
+      "batas_usia": "3+",
+      "harga": 0,
+      "gambar": null,
+      "warna_tema": "#ff6600",
+      "warna_sekunder": "#9900ff",
+      "unggulan": false,
+      "baru": true,
+      "tanggal_rilis": "2024-12-01",
+      "diperbarui": "2026-02-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "store.game",
+    "pk": 9,
+    "fields": {
+      "nama": "Candy Crush Saga",
+      "slug": "candy-crush",
+      "developer": "King",
+      "kategori": 5,
+      "deskripsi": "Candy Crush Saga adalah game puzzle matching paling populer di dunia! Selesaikan ratusan level dengan mencocokkan permen berwarna-warni. Tantangan semakin menarik dengan hadirnya boosters, special candies, dan episode baru setiap minggu. Bersaing dengan teman di Facebook untuk mendapatkan skor tertinggi. Lebih dari 10.000 level menakjubkan menunggumu! Game yang mudah dimainkan namun sulit dikuasai.",
+      "versi": "1.282.0.3",
+      "ukuran": "120 MB",
+      "rating": "4.4",
+      "total_ulasan": 28765432,
+      "total_unduhan": "1M+",
+      "batas_usia": "3+",
+      "harga": 0,
+      "gambar": null,
+      "warna_tema": "#ff0066",
+      "warna_sekunder": "#ffcc00",
+      "unggulan": false,
+      "baru": false,
+      "tanggal_rilis": "2024-01-30",
+      "diperbarui": "2026-02-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "store.game",
+    "pk": 10,
+    "fields": {
+      "nama": "Roblox",
+      "slug": "roblox",
+      "developer": "Roblox Corporation",
+      "kategori": 7,
+      "deskripsi": "Roblox adalah platform game online terbesar di dunia yang memungkinkan siapa saja membuat dan bermain game! Dengan jutaan game berbeda yang dibuat oleh komunitas, kamu bisa bermain obby (obstacle course), role-play, game tembak-tembakan, simulasi, dan banyak lagi. Customize avatarmu dengan ribuan item di marketplace. Platform yang sempurna untuk kreativitas tanpa batas!",
+      "versi": "2.629.812",
+      "ukuran": "220 MB",
+      "rating": "4.3",
+      "total_ulasan": 14567890,
+      "total_unduhan": "500Jt+",
+      "batas_usia": "7+",
+      "harga": 0,
+      "gambar": null,
+      "warna_tema": "#ff0000",
+      "warna_sekunder": "#ffffff",
+      "unggulan": false,
+      "baru": true,
+      "tanggal_rilis": "2024-11-15",
+      "diperbarui": "2026-02-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "store.game",
+    "pk": 11,
+    "fields": {
+      "nama": "Clash Royale",
+      "slug": "clash-royale",
+      "developer": "Supercell",
+      "kategori": 4,
+      "deskripsi": "Clash Royale adalah game real-time strategy card game dari Supercell! Kumpulkan dan upgrade kartumu, bangun deck sempurna, dan hancurkan menara lawan. Pertarungan 1vs1 yang sengit hanya dalam 3 menit! Bergabunglah dalam Clan, raih piala, dan naiki ladder untuk menjadi yang terbaik di dunia. Season baru setiap bulan menghadirkan konten dan kartu baru yang menarik.",
+      "versi": "5.0.2",
+      "ukuran": "210 MB",
+      "rating": "4.3",
+      "total_ulasan": 11234567,
+      "total_unduhan": "500Jt+",
+      "batas_usia": "3+",
+      "harga": 0,
+      "gambar": null,
+      "warna_tema": "#0033cc",
+      "warna_sekunder": "#ffe566",
+      "unggulan": false,
+      "baru": false,
+      "tanggal_rilis": "2024-01-25",
+      "diperbarui": "2026-02-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "store.game",
+    "pk": 12,
+    "fields": {
+      "nama": "Pokemon GO",
+      "slug": "pokemon-go",
+      "developer": "Niantic, Inc.",
+      "kategori": 8,
+      "deskripsi": "Pokemon GO mengubah dunia nyata menjadi arena petualangan Pokemon! Jalan-jalan keluar rumah untuk menemukan Pokemon di sekitarmu menggunakan teknologi AR (Augmented Reality). Tangkap Pokemon, battle di Gym, selesaikan Research, dan ikuti Raid Battle bersama pemain lain. Event musiman menghadirkan Pokemon langka dan item eksklusif. Lebih dari 700 Pokemon tersedia untuk ditangkap!",
+      "versi": "0.317.0",
+      "ukuran": "250 MB",
+      "rating": "4.1",
+      "total_ulasan": 6789012,
+      "total_unduhan": "500Jt+",
+      "batas_usia": "3+",
+      "harga": 0,
+      "gambar": null,
+      "warna_tema": "#ff2200",
+      "warna_sekunder": "#ffffff",
+      "unggulan": false,
+      "baru": true,
+      "tanggal_rilis": "2024-10-20",
+      "diperbarui": "2026-02-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "store.ulasan",
+    "pk": 1,
+    "fields": {
+      "game": 1,
+      "nama_pengguna": "GamerPro Indonesia",
+      "avatar_inisial": "GP",
+      "warna_avatar": "#ffd700",
+      "bintang": 5,
+      "komentar": "Game MOBA terbaik di HP! Grafisnya keren, heronya banyak banget. Selalu update konten baru setiap bulan. Wajib install!",
+      "tanggal": "2024-12-15",
+      "suka": 2341
+    }
+  },
+  {
+    "model": "store.ulasan",
+    "pk": 2,
+    "fields": {
+      "game": 1,
+      "nama_pengguna": "Budi Santoso",
+      "avatar_inisial": "BS",
+      "warna_avatar": "#3d0a6b",
+      "bintang": 4,
+      "komentar": "Gameplay seru banget, tapi kalau sinyal jelek jadi lag parah. Overall masih game mobile terbaik buat MOBA.",
+      "tanggal": "2024-12-10",
+      "suka": 876
+    }
+  },
+  {
+    "model": "store.ulasan",
+    "pk": 3,
+    "fields": {
+      "game": 2,
+      "nama_pengguna": "Reza_FF_Player",
+      "avatar_inisial": "RF",
+      "warna_avatar": "#ff4400",
+      "bintang": 5,
+      "komentar": "Free Fire MAX grafisnya jauh lebih bagus dari FF biasa. Smooth banget di HP mid-range. Booyah terus!",
+      "tanggal": "2024-12-20",
+      "suka": 1567
+    }
+  },
+  {
+    "model": "store.ulasan",
+    "pk": 4,
+    "fields": {
+      "game": 3,
+      "nama_pengguna": "PUBGMania2024",
+      "avatar_inisial": "PM",
+      "warna_avatar": "#c8a000",
+      "bintang": 4,
+      "komentar": "PUBG Mobile experience yang authentic di HP. Update tier system bagus. Cuma butuh HP lumayan kencang buat grafis maksimal.",
+      "tanggal": "2024-12-18",
+      "suka": 1234
+    }
+  },
+  {
+    "model": "store.ulasan",
+    "pk": 5,
+    "fields": {
+      "game": 4,
+      "nama_pengguna": "DiamondPickaxe",
+      "avatar_inisial": "DP",
+      "warna_avatar": "#4a7c2f",
+      "bintang": 5,
+      "komentar": "Minecraft mobile sudah sangat lengkap! Hampir sama dengan versi PC. Update rutin dan crossplay bikin makin seru. Worth setiap rupiahnya!",
+      "tanggal": "2024-12-22",
+      "suka": 3456
+    }
+  },
+  {
+    "model": "store.ulasan",
+    "pk": 6,
+    "fields": {
+      "game": 6,
+      "nama_pengguna": "TeyvatExplorer",
+      "avatar_inisial": "TE",
+      "warna_avatar": "#4ab5e0",
+      "bintang": 5,
+      "komentar": "Genshin Impact adalah mahakarya! Grafisnya setara konsol, ceritanya mendalam, musiknya indah banget. Gacha-nya memang agak boros tapi gamenya gratis dan amazing.",
+      "tanggal": "2024-12-25",
+      "suka": 4567
+    }
+  },
+  {
+    "model": "store.ulasan",
+    "pk": 7,
+    "fields": {
+      "game": 8,
+      "nama_pengguna": "RunnerKing99",
+      "avatar_inisial": "RK",
+      "warna_avatar": "#ff6600",
+      "bintang": 5,
+      "komentar": "Game simpel yang tidak pernah membosankan! World Tour setiap minggu ke kota berbeda itu ide yang genius. Sudah main dari 2013, masih seru!",
+      "tanggal": "2024-12-19",
+      "suka": 987
+    }
+  }
+]

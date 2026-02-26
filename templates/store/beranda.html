@@ -1,0 +1,168 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}GameStore — Temukan Game Terbaik Untukmu{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-content">
+    <div class="hero-badge">🚀 Platform Gaming Terpercaya #1</div>
+    <h1 class="hero-title">Temukan Game<br>Terbaik Untukmu</h1>
+    <p class="hero-subtitle">Ribuan game mobile terbaik gratis & berbayar. Dari MOBA, Battle Royale, RPG, hingga Puzzle — semua ada di sini.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Game Tersedia</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10Jt+</div>
+        <div class="stat-label">Pengguna Aktif</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4.8★</div>
+        <div class="stat-label">Rating Platform</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY BAR -->
+<div class="category-bar">
+  <div class="category-list">
+    <a href="{% url 'store:semua_game' %}" class="category-chip active">
+      🎮 Semua Game
+    </a>
+    {% for kat in kategori_list %}
+    <a href="{% url 'store:kategori' kat.slug %}" class="category-chip">
+      {{ kat.ikon }} {{ kat.nama }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="gradient-divider"></div>
+
+<!-- GAME UNGGULAN -->
+{% if games_unggulan %}
+<div class="container">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="icon">🔥</span>
+        Game Unggulan
+      </h2>
+      <a href="{% url 'store:semua_game' %}" class="section-link">Lihat Semua →</a>
+    </div>
+
+    <div class="featured-scroll">
+      {% for game in games_unggulan %}
+      <a href="{% url 'store:detail' game.slug %}" class="featured-card">
+        <div class="featured-svg" style="background: linear-gradient(135deg, {{ game.warna_tema }}, {{ game.warna_sekunder }});">
+          <img src="{% static 'img/games/'|add:game.slug|add:'.svg' %}"
+               style="width:100%;height:100%;object-fit:contain;padding:16px;"
+               alt="{{ game.nama }}"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <span style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:5rem;">
+            {{ game.kategori.ikon }}
+          </span>
+        </div>
+        <div class="featured-card-overlay">
+          <div class="featured-card-title">{{ game.nama }}</div>
+          <div class="featured-card-sub">
+            <span>⭐ {{ game.rating }}</span>
+            <span>•</span>
+            <span>{{ game.total_unduhan }} unduhan</span>
+            <span>•</span>
+            <span style="color:{% if game.harga == 0 %}#10b981{% else %}#f59e0b{% endif %};">{{ game.harga_display }}</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="gradient-divider"></div>
+
+<!-- GAME TERBARU -->
+{% if games_baru %}
+<div class="container">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="icon">✨</span>
+        Baru Ditambahkan
+      </h2>
+      <a href="{% url 'store:semua_game' %}?urut=baru" class="section-link">Lihat Semua →</a>
+    </div>
+    <div class="games-hscroll">
+      {% for game in games_baru %}
+      {% include 'store/_game_card.html' %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="gradient-divider"></div>
+
+<!-- GAME GRATIS TERBAIK -->
+{% if games_gratis %}
+<div class="container">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="icon">🆓</span>
+        Gratis & Terbaik
+      </h2>
+      <a href="{% url 'store:semua_game' %}?urut=rating" class="section-link">Lihat Semua →</a>
+    </div>
+    <div class="games-grid">
+      {% for game in games_gratis %}
+      {% include 'store/_game_card.html' %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="gradient-divider"></div>
+
+<!-- GAME BERBAYAR PREMIUM -->
+{% if games_berbayar %}
+<div class="container">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="icon">💎</span>
+        Game Premium
+      </h2>
+      <a href="{% url 'store:semua_game' %}" class="section-link">Lihat Semua →</a>
+    </div>
+    <div class="games-grid">
+      {% for game in games_berbayar %}
+      {% include 'store/_game_card.html' %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- BANNER CTA -->
+<div style="background: linear-gradient(135deg, #1a0533, #0a1628); border-top: 1px solid #2a2a40; border-bottom: 1px solid #2a2a40; margin: 20px 0;">
+  <div class="container" style="padding: 60px 24px; text-align: center;">
+    <div style="font-size: 3rem; margin-bottom: 16px; animation: float 3s ease-in-out infinite;">🎯</div>
+    <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 12px; background: linear-gradient(135deg, #a78bfa, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+      Jelajahi Lebih Banyak Game
+    </h2>
+    <p style="color: #94a3b8; margin-bottom: 28px; font-size: 1rem;">Temukan ratusan game keren lainnya yang menunggu untuk dimainkan</p>
+    <a href="{% url 'store:semua_game' %}" style="display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff; font-weight: 700; border-radius: 14px; font-size: 1rem; box-shadow: 0 4px 20px rgba(124,58,237,0.4); transition: all 0.25s;">
+      🎮 Lihat Semua Game
+    </a>
+  </div>
+</div>
+
+{% endblock %}

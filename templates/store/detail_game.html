@@ -1,0 +1,217 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}{{ game.nama }} — GameStore{% endblock %}
+
+{% block extra_head %}
+<style>
+  .detail-hero-wrap {
+    background: linear-gradient(135deg, {{ game.warna_tema }}18, {{ game.warna_sekunder }}10, var(--bg-dark));
+    border-bottom: 1px solid var(--border);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- BREADCRUMB -->
+<div style="padding: 14px 0; border-bottom: 1px solid var(--border);">
+  <div class="container" style="display:flex; gap:8px; align-items:center; font-size:0.83rem; color:var(--text-muted);">
+    <a href="{% url 'store:beranda' %}" style="color:var(--neon-purple);">Beranda</a>
+    <span>›</span>
+    {% if game.kategori %}
+    <a href="{% url 'store:kategori' game.kategori.slug %}" style="color:var(--neon-purple);">{{ game.kategori.nama }}</a>
+    <span>›</span>
+    {% endif %}
+    <span>{{ game.nama }}</span>
+  </div>
+</div>
+
+<!-- DETAIL HERO -->
+<div class="detail-hero-wrap">
+  <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
+    <div class="detail-layout">
+
+      <!-- Icon Game -->
+      <div class="detail-icon" style="background: linear-gradient(135deg, {{ game.warna_tema }}, {{ game.warna_sekunder }});">
+        {% if game.gambar %}
+          <img src="{{ game.gambar.url }}" alt="{{ game.nama }}">
+        {% else %}
+          <img src="{% static 'img/games/'|add:game.slug|add:'.svg' %}"
+               alt="{{ game.nama }}"
+               style="width:100%;height:100%;object-fit:contain;padding:8px;"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:3.5rem;">
+            {{ game.kategori.ikon }}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Info -->
+      <div class="detail-info">
+        <h1 class="detail-title">{{ game.nama }}</h1>
+        <div class="detail-developer">{{ game.developer }}</div>
+
+        <div class="detail-stats">
+          <div class="detail-stat">
+            <span class="detail-stat-val" style="color: var(--neon-orange);">{{ game.rating }} ⭐</span>
+            <span class="detail-stat-label">Rating</span>
+          </div>
+          <div class="detail-stat">
+            <span class="detail-stat-val" style="color: var(--neon-cyan);">{{ game.total_unduhan }}</span>
+            <span class="detail-stat-label">Unduhan</span>
+          </div>
+          <div class="detail-stat">
+            <span class="detail-stat-val" style="color: var(--neon-purple);">{{ game.ukuran }}</span>
+            <span class="detail-stat-label">Ukuran</span>
+          </div>
+          <div class="detail-stat">
+            <span class="detail-stat-val" style="color: var(--neon-green);">{{ game.batas_usia }}</span>
+            <span class="detail-stat-label">Usia</span>
+          </div>
+        </div>
+
+        <!-- Tombol Install/Beli -->
+        <button class="btn-install {% if game.harga > 0 %}paid{% endif %}" onclick="alert('Fitur download segera hadir! 🎮')">
+          {% if game.harga == 0 %}
+            ⬇️ Instal Gratis
+          {% else %}
+            🛒 Beli — {{ game.harga_display }}
+          {% endif %}
+        </button>
+
+        <!-- Tags info -->
+        <div class="info-tags">
+          {% if game.kategori %}
+          <span class="info-tag" style="color:{{ game.kategori.warna }}; border-color:{{ game.kategori.warna }}44;">
+            {{ game.kategori.ikon }} {{ game.kategori.nama }}
+          </span>
+          {% endif %}
+          <span class="info-tag">📱 v{{ game.versi }}</span>
+          <span class="info-tag">🔞 {{ game.get_batas_usia_display }}</span>
+          {% if game.unggulan %}<span class="info-tag" style="color:var(--neon-orange);border-color:rgba(245,158,11,0.3);">🔥 Unggulan</span>{% endif %}
+          {% if game.baru %}<span class="info-tag" style="color:var(--neon-green);border-color:rgba(16,185,129,0.3);">✨ Baru</span>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KONTEN DETAIL -->
+<div class="container">
+  <div style="display: grid; grid-template-columns: 1fr 320px; gap: 28px; padding: 40px 0; align-items: start;">
+
+    <!-- Kolom Kiri -->
+    <div>
+
+      <!-- Deskripsi -->
+      <div class="section-card">
+        <h2 class="section-card-title">📋 Tentang Game Ini</h2>
+        <p class="game-description">{{ game.deskripsi }}</p>
+      </div>
+
+      <!-- Rating & Ulasan -->
+      <div class="section-card">
+        <h2 class="section-card-title">⭐ Rating & Ulasan</h2>
+
+        <div class="big-rating">
+          <div class="big-rating-number">{{ game.rating }}</div>
+          <div>
+            <div class="big-rating-stars">
+              {% for i in range_5 %}
+                {% if i <= game.bintang_penuh %}⭐
+                {% elif i == game.bintang_penuh|add:1 and game.punya_setengah_bintang %}🌟
+                {% else %}☆{% endif %}
+              {% endfor %}
+            </div>
+            <div class="big-rating-count">{{ game.total_ulasan|floatformat:0 }} ulasan</div>
+          </div>
+        </div>
+
+        <div style="border-top: 1px solid var(--border); padding-top: 20px;">
+          {% for ulasan in ulasan_list %}
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar" style="background: {{ ulasan.warna_avatar }};">
+                {{ ulasan.avatar_inisial }}
+              </div>
+              <div class="review-meta">
+                <div class="review-name">{{ ulasan.nama_pengguna }}</div>
+                <div class="review-date">{{ ulasan.tanggal }}</div>
+              </div>
+              <div style="color: var(--neon-orange); font-size: 0.9rem;">
+                {% for i in range_5 %}{% if i <= ulasan.bintang %}⭐{% endif %}{% endfor %}
+              </div>
+            </div>
+            <p class="review-text">{{ ulasan.komentar }}</p>
+            <div class="review-likes">👍 {{ ulasan.suka }} orang merasa ini membantu</div>
+          </div>
+          {% empty %}
+          <p style="color: var(--text-muted); text-align: center; padding: 20px 0;">Belum ada ulasan untuk game ini.</p>
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Kolom Kanan -->
+    <div>
+
+      <!-- Info Teknis -->
+      <div class="section-card" style="margin-bottom: 20px;">
+        <h2 class="section-card-title">ℹ️ Informasi</h2>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+            <span style="color: var(--text-muted); font-size: 0.85rem;">Developer</span>
+            <span style="font-weight: 600; font-size: 0.9rem; text-align: right; max-width: 180px;">{{ game.developer }}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+            <span style="color: var(--text-muted); font-size: 0.85rem;">Versi</span>
+            <span style="font-weight: 600; font-size: 0.9rem;">{{ game.versi }}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+            <span style="color: var(--text-muted); font-size: 0.85rem;">Ukuran</span>
+            <span style="font-weight: 600; font-size: 0.9rem;">{{ game.ukuran }}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+            <span style="color: var(--text-muted); font-size: 0.85rem;">Total Unduhan</span>
+            <span style="font-weight: 600; font-size: 0.9rem; color: var(--neon-cyan);">{{ game.total_unduhan }}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+            <span style="color: var(--text-muted); font-size: 0.85rem;">Batas Usia</span>
+            <span style="font-weight: 600; font-size: 0.9rem; color: var(--neon-green);">{{ game.get_batas_usia_display }}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="color: var(--text-muted); font-size: 0.85rem;">Harga</span>
+            <span style="font-weight: 700; font-size: 0.95rem; color: {% if game.harga == 0 %}var(--neon-green){% else %}var(--neon-orange){% endif %};">
+              {{ game.harga_display }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Serupa -->
+      {% if games_serupa %}
+      <div class="section-card">
+        <h2 class="section-card-title">🎮 Game Serupa</h2>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          {% for g in games_serupa %}
+          <a href="{% url 'store:detail' g.slug %}" style="display:flex; gap:12px; align-items:center; padding:10px; border-radius:var(--radius-sm); transition:background 0.2s;" onmouseover="this.style.background='var(--bg-card-hover)'" onmouseout="this.style.background='transparent'">
+            <div style="width:48px;height:48px;border-radius:10px;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,{{ g.warna_tema }},{{ g.warna_sekunder }});">
+              <img src="{% static 'img/games/'|add:g.slug|add:'.svg' %}" alt="{{ g.nama }}" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none'">
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:0.85rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ g.nama }}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);">⭐ {{ g.rating }} • {{ g.harga_display }}</div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

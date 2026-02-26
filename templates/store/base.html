@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}GameStore - Toko Game Terbaik{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar">
+  <a href="{% url 'store:beranda' %}" class="navbar-brand">
+    <span class="brand-icon">🎮</span>
+    GameStore
+  </a>
+
+  <div class="navbar-search">
+    <form class="search-form" action="{% url 'store:cari' %}" method="GET">
+      <input type="text" name="q" placeholder="Cari game..." value="{{ request.GET.q }}" autocomplete="off">
+      <button type="submit">🔍</button>
+    </form>
+  </div>
+
+  <ul class="navbar-nav">
+    <li><a href="{% url 'store:beranda' %}" class="nav-link {% if request.resolver_match.url_name == 'beranda' %}active{% endif %}">Beranda</a></li>
+    <li><a href="{% url 'store:semua_game' %}" class="nav-link {% if request.resolver_match.url_name == 'semua_game' %}active{% endif %}">Semua Game</a></li>
+    <li><a href="{% url 'store:semua_game' %}?kategori=action" class="nav-link">Action</a></li>
+    <li><a href="{% url 'store:semua_game' %}?kategori=rpg" class="nav-link">RPG</a></li>
+  </ul>
+</nav>
+
+<!-- ==================== MAIN ==================== -->
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">🎮 GameStore</div>
+      <p class="footer-desc">Platform toko game mobile terpercaya dengan koleksi game terbaik dari seluruh dunia. Gratis maupun berbayar, temukan game favoritmu di sini.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Kategori</div>
+      <ul class="footer-links">
+        <li><a href="{% url 'store:kategori' 'action' %}">Action</a></li>
+        <li><a href="{% url 'store:kategori' 'battle-royale' %}">Battle Royale</a></li>
+        <li><a href="{% url 'store:kategori' 'rpg' %}">RPG</a></li>
+        <li><a href="{% url 'store:kategori' 'strategy' %}">Strategy</a></li>
+        <li><a href="{% url 'store:kategori' 'puzzle' %}">Puzzle</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Navigasi</div>
+      <ul class="footer-links">
+        <li><a href="{% url 'store:beranda' %}">Beranda</a></li>
+        <li><a href="{% url 'store:semua_game' %}">Semua Game</a></li>
+        <li><a href="{% url 'store:semua_game' %}?urut=baru">Game Terbaru</a></li>
+        <li><a href="{% url 'store:semua_game' %}?urut=rating">Game Terbaik</a></li>
+        <li><a href="{% url 'store:cari' %}">Pencarian</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Info</div>
+      <ul class="footer-links">
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Kebijakan Privasi</a></li>
+        <li><a href="#">Syarat & Ketentuan</a></li>
+        <li><a href="#">Hubungi Kami</a></li>
+        <li><a href="/admin/">Admin Panel</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copyright">© 2026 GameStore. Semua hak dilindungi undang-undang.</p>
+    <p class="footer-copyright">Dibuat dengan ❤️ menggunakan Django + Python</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a0a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="200" height="200" rx="30" fill="url(#bg)"/>
+  <!-- Bintang ruang angkasa -->
+  <circle cx="20" cy="20" r="1.5" fill="#fff" opacity="0.8"/>
+  <circle cx="180" cy="30" r="1" fill="#fff" opacity="0.6"/>
+  <circle cx="60" cy="10" r="1.5" fill="#fff" opacity="0.9"/>
+  <circle cx="150" cy="15" r="1" fill="#fff" opacity="0.7"/>
+  <circle cx="10" cy="80" r="1" fill="#fff" opacity="0.5"/>
+  <circle cx="190" cy="90" r="1.5" fill="#fff" opacity="0.8"/>
+  <!-- Karakter Among Us - Merah -->
+  <!-- Tubuh -->
+  <ellipse cx="90" cy="110" rx="32" ry="38" fill="#cc0000"/>
+  <!-- Backpack -->
+  <ellipse cx="118" cy="115" rx="12" ry="18" fill="#aa0000"/>
+  <!-- Helm/Kaca -->
+  <ellipse cx="88" cy="88" rx="22" ry="18" fill="#cc0000"/>
+  <ellipse cx="88" cy="87" rx="17" ry="13" fill="#6ae1ff"/>
+  <!-- Kilap helm -->
+  <ellipse cx="82" cy="82" rx="5" ry="4" fill="#fff" opacity="0.5"/>
+  <!-- Kaki kiri -->
+  <ellipse cx="76" cy="148" rx="10" ry="8" fill="#aa0000"/>
+  <!-- Kaki kanan -->
+  <ellipse cx="100" cy="148" rx="10" ry="8" fill="#aa0000"/>
+  <!-- Karakter kedua - Biru (suspect) -->
+  <ellipse cx="148" cy="115" rx="22" ry="28" fill="#0044cc"/>
+  <ellipse cx="162" cy="118" rx="8" ry="13" fill="#0033aa"/>
+  <ellipse cx="146" cy="96" rx="16" ry="13" fill="#0044cc"/>
+  <ellipse cx="146" cy="95" rx="12" ry="9" fill="#6ae1ff"/>
+  <ellipse cx="142" cy="91" rx="4" ry="3" fill="#fff" opacity="0.5"/>
+  <ellipse cx="140" cy="143" rx="7" ry="6" fill="#0033aa"/>
+  <ellipse cx="156" cy="143" rx="7" ry="6" fill="#0033aa"/>
+  <!-- Pisau (impostor hint) -->
+  <path d="M145 75 L148 55 L151 75 Z" fill="#ccc"/>
+  <rect x="146" y="73" width="4" height="5" fill="#8B6914"/>
+  <!-- Teks -->
+  <text x="100" y="175" text-anchor="middle" font-family="Arial Black" font-size="14" font-weight="900" fill="#ffffff" filter="url(#glow)">AMONG US</text>
+</svg>

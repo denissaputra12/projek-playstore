@@ -1,0 +1,9 @@
+[project]
+name = "projek-playstore"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.0.2",
+    "pillow>=12.1.1",
+]

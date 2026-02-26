@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="top" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff2200"/>
+      <stop offset="100%" style="stop-color:#cc0000"/>
+    </linearGradient>
+    <linearGradient id="bot" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff"/>
+      <stop offset="100%" style="stop-color:#dddddd"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="200" height="200" rx="30" fill="#f5f5f5"/>
+  <!-- Pokeball atas (merah) -->
+  <path d="M100 20 a75 75 0 0 1 0 150 Z" fill="url(#top)"/>
+  <!-- Pokeball bawah (putih) -->
+  <path d="M100 170 a75 75 0 0 1 0 -150 Z" fill="url(#bot)"/>
+  <!-- Garis hitam tengah -->
+  <rect x="20" y="92" width="160" height="16" fill="#111"/>
+  <!-- Lingkaran tengah luar -->
+  <circle cx="100" cy="100" r="22" fill="#111" filter="url(#glow)"/>
+  <!-- Lingkaran tengah dalam -->
+  <circle cx="100" cy="100" r="15" fill="#fff"/>
+  <!-- Kilap dalam lingkaran -->
+  <circle cx="93" cy="93" r="5" fill="#fff" opacity="0.6"/>
+  <!-- Outline lingkaran luar pokeball -->
+  <circle cx="100" cy="100" r="75" fill="none" stroke="#111" stroke-width="6"/>
+  <!-- Teks -->
+  <text x="100" y="190" text-anchor="middle" font-family="Arial Black" font-size="10" fill="#333" font-weight="900">POKEMON GO</text>
+</svg>

@@ -1,0 +1,59 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}{% if query %}Hasil Pencarian "{{ query }}"{% else %}Cari Game{% endif %} — GameStore{% endblock %}
+
+{% block content %}
+
+<div class="search-hero">
+  <h1>🔍 {% if query %}Hasil untuk "{{ query }}"{% else %}Cari Game{% endif %}</h1>
+  {% if query %}
+  <p>{{ total }} game ditemukan</p>
+  {% else %}
+  <p>Ketik nama game, developer, atau kata kunci pencarian</p>
+  {% endif %}
+
+  <form class="search-form-lg" action="{% url 'store:cari' %}" method="GET">
+    <input type="text" name="q" placeholder="Cari game, developer..." value="{{ query }}" autofocus autocomplete="off">
+    <button type="submit">🔍</button>
+  </form>
+</div>
+
+<div class="container" style="padding-top: 40px; padding-bottom: 60px;">
+  {% if query %}
+    {% if games %}
+    <div style="margin-bottom: 20px; color: var(--text-muted); font-size: 0.9rem;">
+      Menampilkan <strong style="color:var(--text-primary);">{{ total }}</strong> hasil untuk
+      <strong style="color: var(--neon-purple);">"{{ query }}"</strong>
+    </div>
+    <div class="games-grid-lg">
+      {% for game in games %}
+      {% include 'store/_game_card.html' %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">🔍</div>
+      <div class="empty-title">Game Tidak Ditemukan</div>
+      <p class="empty-sub">Tidak ada game yang cocok dengan "<strong>{{ query }}</strong>".<br>Coba kata kunci lain atau jelajahi semua game.</p>
+      <a href="{% url 'store:semua_game' %}" style="display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:12px 24px;background:linear-gradient(135deg,var(--neon-purple),var(--neon-pink));color:#fff;font-weight:700;border-radius:var(--radius-md);">
+        🎮 Lihat Semua Game
+      </a>
+    </div>
+    {% endif %}
+  {% else %}
+  <!-- Saran Pencarian -->
+  <div style="margin-top: 20px;">
+    <h2 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; color: var(--text-secondary);">Pencarian Populer</h2>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      {% for q in pencarian_populer %}
+      <a href="{% url 'store:cari' %}?q={{ q }}" style="padding:10px 18px;background:var(--bg-card);border:1px solid var(--border);border-radius:99px;font-size:0.88rem;color:var(--text-secondary);transition:all 0.2s;" onmouseover="this.style.borderColor='var(--neon-purple)';this.style.color='var(--text-primary)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-secondary)'">
+        🔍 {{ q }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

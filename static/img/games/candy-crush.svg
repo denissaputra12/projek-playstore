@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff0066"/>
+      <stop offset="100%" style="stop-color:#cc0044"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="200" height="200" rx="30" fill="url(#bg)"/>
+  <!-- Permen lollipop besar -->
+  <circle cx="100" cy="90" r="55" fill="#fff"/>
+  <!-- Pola spiral permen -->
+  <path d="M100 90 m0 -50 a50 50 0 1 1 -0.1 0 z" fill="none" stroke="#ff66aa" stroke-width="12"/>
+  <path d="M100 90 m0 -38 a38 38 0 1 1 -0.1 0 z" fill="none" stroke="#ff0044" stroke-width="10"/>
+  <path d="M100 90 m0 -26 a26 26 0 1 1 -0.1 0 z" fill="none" stroke="#ff66aa" stroke-width="8"/>
+  <path d="M100 90 m0 -15 a15 15 0 1 1 -0.1 0 z" fill="none" stroke="#ff0044" stroke-width="6"/>
+  <!-- Tangkai lollipop -->
+  <rect x="95" y="140" width="10" height="45" rx="5" fill="#8B6914"/>
+  <!-- Kilap permen -->
+  <ellipse cx="78" cy="68" rx="12" ry="8" fill="#fff" opacity="0.4"/>
+  <!-- Permen kecil dekoratif -->
+  <circle cx="30" cy="40" r="12" fill="#ffff00" filter="url(#glow)"/>
+  <circle cx="170" cy="50" r="10" fill="#00ffff" filter="url(#glow)"/>
+  <circle cx="160" cy="160" r="12" fill="#ffcc00" filter="url(#glow)"/>
+  <circle cx="35" cy="165" r="10" fill="#00ff88" filter="url(#glow)"/>
+  <!-- Bintang -->
+  <polygon points="30,22 33,32 43,32 35,38 38,48 30,42 22,48 25,38 17,32 27,32" fill="#ffdd00" filter="url(#glow)" transform="scale(0.7) translate(14,10)"/>
+  <!-- Teks -->
+  <text x="100" y="180" text-anchor="middle" font-family="Arial Black" font-size="11" fill="#fff" filter="url(#glow)">CANDY CRUSH</text>
+</svg>

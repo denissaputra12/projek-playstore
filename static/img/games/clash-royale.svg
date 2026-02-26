@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00044a"/>
+      <stop offset="100%" style="stop-color:#000a80"/>
+    </linearGradient>
+    <linearGradient id="crown" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffe566"/>
+      <stop offset="100%" style="stop-color:#cc7700"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="200" height="200" rx="30" fill="url(#bg)"/>
+  <!-- Mahkota besar -->
+  <path d="M40 140 L40 85 L65 110 L100 60 L135 110 L160 85 L160 140 Z" fill="url(#crown)" filter="url(#glow)"/>
+  <rect x="35" y="138" width="130" height="18" rx="4" fill="url(#crown)"/>
+  <!-- Titik mahkota -->
+  <circle cx="40" cy="83" r="7" fill="url(#crown)" filter="url(#glow)"/>
+  <circle cx="160" cy="83" r="7" fill="url(#crown)" filter="url(#glow)"/>
+  <circle cx="100" cy="57" r="9" fill="url(#crown)" filter="url(#glow)"/>
+  <!-- Permata mahkota -->
+  <polygon points="100,65 107,78 122,78 110,87 115,100 100,92 85,100 90,87 78,78 93,78" fill="#ff3366" filter="url(#glow)"/>
+  <circle cx="48" cy="105" r="7" fill="#3399ff" filter="url(#glow)"/>
+  <circle cx="152" cy="105" r="7" fill="#3399ff" filter="url(#glow)"/>
+  <!-- Dekorasi dalam mahkota -->
+  <path d="M55 138 L55 110 L70 125 L85 105 L100 118 L115 105 L130 125 L145 110 L145 138 Z" fill="#cc7700" opacity="0.5"/>
+  <!-- Teks -->
+  <text x="100" y="175" text-anchor="middle" font-family="Arial Black" font-size="9" fill="#ffe566" filter="url(#glow)">CLASH ROYALE</text>
+</svg>

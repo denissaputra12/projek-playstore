@@ -1,0 +1,53 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}{{ kategori.nama }} — GameStore{% endblock %}
+
+{% block content %}
+
+<!-- HERO KATEGORI -->
+<div style="background: linear-gradient(135deg, {{ kategori.warna }}22, var(--bg-dark)); border-bottom: 1px solid var(--border);">
+  <div class="container kategori-hero">
+    <div class="kategori-hero-inner">
+      <div class="kategori-ikon" style="background: linear-gradient(135deg, {{ kategori.warna }}, {{ kategori.warna }}88);">
+        {{ kategori.ikon }}
+      </div>
+      <div>
+        <h1 class="kategori-nama">{{ kategori.nama }}</h1>
+        <p class="kategori-count">{{ games|length }} game tersedia</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY BAR -->
+<div class="category-bar">
+  <div class="category-list">
+    <a href="{% url 'store:semua_game' %}" class="category-chip">🎮 Semua</a>
+    {% for kat in kategori_list %}
+    <a href="{% url 'store:kategori' kat.slug %}" class="category-chip {% if kat.slug == kategori.slug %}active{% endif %}" style="{% if kat.slug == kategori.slug %}background:{{ kat.warna }};border-color:{{ kat.warna }};{% endif %}">
+      {{ kat.ikon }} {{ kat.nama }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="container">
+  <div style="padding: 40px 0;">
+    {% if games %}
+    <div class="games-grid-lg">
+      {% for game in games %}
+      {% include 'store/_game_card.html' %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">{{ kategori.ikon }}</div>
+      <div class="empty-title">Belum Ada Game di Kategori Ini</div>
+      <p class="empty-sub">Cek kembali nanti untuk game baru!</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
